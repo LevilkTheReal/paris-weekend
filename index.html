@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Három nap Párizsban</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>:root{color-scheme:light;--paper:#f3f5f5;--card:#fff;--ink:#18211f;--soft:#55625f;--line:#d3dad8;--green:#1d4a3c;--green-d:#12322a;--mist:#dfe8e5;--wine:#7d1f36;--wine-l:#f6e6e9;--d:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;--b:"Avenir Next","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--b);padding-bottom:86px}
+img{display:block;width:100%;object-fit:cover;background:var(--mist)}
+a{color:var(--green)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+h1,h2,h3{font-family:var(--d);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:25px}
+p{margin:0}
+.w{max-width:1180px;margin:auto;padding:0 24px}
+section{padding:72px 0 0}
+.lead{color:var(--soft);max-width:62ch;margin-top:12px}
+.meta{color:var(--soft);font-size:14px;line-height:1.45;margin:10px 0 14px}
+
+.hero{position:relative;min-height:82vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--green-d)}
+.hero>img{position:absolute;inset:0;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(10,24,20,.82))}
+.hero .w{position:relative;z-index:1;width:100%;padding-bottom:52px}
+.hero h1{font-size:clamp(54px,10vw,128px);line-height:.95}
+.hero p{font-size:19px;margin-top:18px;max-width:52ch}
+
+nav{position:sticky;top:0;z-index:900;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+nav a{padding:15px 0;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:15px}
+nav a:hover{color:var(--wine)}
+
+.know{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin-top:28px}
+.know>div{background:var(--card);padding:24px;border-radius:4px}
+.know .big{background:var(--wine);color:#fff}
+.know .big a{color:#fff}
+.know h3{margin-bottom:10px}
+
+.vars,.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.var{padding:0;border:0;background:var(--card);text-align:left;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
+.var img{height:210px}
+.var div{padding:18px 20px 22px;flex:1}
+.var span{display:block}
+.var .t{font:500 26px/1.1 var(--d)}
+.var .s{color:var(--soft);font-size:15px;margin-top:8px}
+.var .p{margin-top:12px;font-weight:600}
+.var[aria-pressed=true]{box-shadow:0 0 0 3px var(--green)}
+.var[aria-pressed=true] div{background:var(--green);color:#fff}
+.var[aria-pressed=true] .s{color:#dbe8e3}
+.pros{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.pros p{background:var(--mist);padding:16px 20px;border-radius:4px}
+.pros p+p{background:var(--wine-l)}
+
+.opt{background:var(--card);border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
+.opt.on{box-shadow:0 0 0 3px var(--green)}
+.opt img{height:190px}
+.opt .in{padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.opt small{color:var(--soft);font-size:14px;line-height:1.45}
+.opt .price{font-size:21px;font-weight:600;margin-top:auto}
+.row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}
+.rate{font-size:14.5px;line-height:1.4}
+.stop .rate{margin:4px 0 0;font-size:14.5px}
+.rate b{color:var(--wine)}
+.stop .tix{background:var(--mist);border-radius:3px;padding:8px 12px;font-size:14.5px}
+.need{display:inline-block;font-size:13px;font-weight:600;border-radius:3px;padding:1px 8px;background:var(--line);margin-right:6px}
+.need.ahead{background:var(--wine);color:#fff}
+.need.free{background:var(--green);color:#fff}
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.ticket{background:var(--card);border-radius:4px;box-shadow:0 0 0 1px var(--line);padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ticket .tp{font-size:21px;font-weight:600}
+.ticket p{font-size:15px;color:var(--soft);flex:1}
+.days{margin-top:20px}
+.btn{border:1px solid var(--green);background:none;color:var(--green);border-radius:3px;padding:8px 14px;font-size:15px;font-weight:500;line-height:1.3}
+.btn:hover{background:var(--mist)}
+.btn[aria-pressed=true]{background:var(--green);color:#fff}
+.chk input{width:20px;height:20px;accent-color:var(--green);flex:none}
+
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px;margin-top:24px;align-items:start}
+.stop{display:grid;grid-template-columns:62px 190px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.stop:first-child{border-top:0}
+.stop time{font:500 23px/1.1 var(--d);color:var(--wine);font-variant-numeric:lining-nums}
+.stop figure{margin:0}
+.stop img{height:136px;border-radius:3px}
+.stop figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+.stop h3{font-size:23px}
+.stop p{margin:6px 0 10px;font-size:15.5px}
+.stop.miss{opacity:.45}
+.stop.miss h3{text-decoration:line-through}
+.links{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:14.5px}
+#map{height:560px;border-radius:4px;position:sticky;top:72px;z-index:1;background:var(--mist)}
+.pin{background:var(--green);color:#fff;border-radius:50%;width:28px!important;height:28px!important;margin:-14px 0 0 -14px!important;display:grid;place-items:center;font:600 14px var(--b);border:2px solid #fff}
+.pin.h{background:var(--wine)}
+.note{background:var(--wine-l);border-radius:4px;padding:14px 18px;margin-top:18px}
+.note:empty{display:none}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:28px}
+.bars{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:64px 1fr 48px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:15px;background:#a9b7b3;border-radius:0 3px 3px 0}
+.bar.me i{background:var(--green)}
+.bar.me{font-weight:600}
+.bar.hot i{background:var(--wine)}
+.bar b{font-weight:inherit;font-variant-numeric:tabular-nums}
+ul{padding-left:20px;margin:12px 0 0}
+li{margin:9px 0}
+table{border-collapse:collapse;width:100%;margin-top:14px}
+td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.tips{columns:2;column-gap:44px;margin-top:22px}
+.tips div{break-inside:avoid;padding:0 0 22px}
+.tips h3{margin-bottom:6px}
+.chk{list-style:none;padding:0}
+.chk li{margin:0}
+.chk label{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.chk input{margin-top:3px}
+.chk input:checked+span{color:var(--soft);text-decoration:line-through}
+.src{columns:2;font-size:14.5px;color:var(--soft)}
+.src li{break-inside:avoid}
+
+.total{position:fixed;inset:auto 0 0;background:var(--green-d);color:#fff;z-index:950}
+.total .w{display:flex;gap:28px;align-items:center;padding-top:12px;padding-bottom:12px}
+.total b{font:500 27px/1 var(--d);display:block;font-variant-numeric:lining-nums;white-space:nowrap}
+.total small{color:#c3d5ce;font-size:13.5px}
+.total .sum{margin-left:auto;text-align:right}
+
+@media(max-width:900px){
+.know,.vars,.opts,.two,.pros,.plan,.tickets{grid-template-columns:minmax(0,1fr)}
+#map{height:320px;position:relative;top:0;order:-1}
+.tips,.src{columns:1}
+.stop{grid-template-columns:52px minmax(0,1fr);gap:12px}
+.stop figure,.stop>div{grid-column:2}
+.stop time{font-size:19px;grid-row:1}
+.stop img{height:190px}
+section{padding-top:54px}
+.total .hide{display:none}
+.total b{font-size:24px}
+.var{flex-direction:row}
+.var img{width:112px;height:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><img id="heroimg" alt="A Pont des Arts és a Szajna"><div class="w"><h1>Három nap Párizsban</h1><p>2027. április 16–18., péntektől vasárnapig, két főre. Három útiterv, három negyed.</p></div></header>
+<nav><div class="w"><a href="#elsok">Amit tudni kell</a><a href="#utiterv">Útitervek</a><a href="#repulo">Repülő</a><a href="#szallas">Szállás</a><a href="#program">Program</a><a href="#belepok">Belépők</a><a href="#biztonsag">Biztonság</a><a href="#kozlekedes">Közlekedés</a><a href="#tippek">Tippek</a><a href="#foglalas">Teendők</a></div></nav>
+<main class="w">
+<section id="elsok"><h2>Három dolog foglalás előtt</h2>
+<div class="know"><div class="big"><h3>Könyvfesztivál a Grand Palais-ban</h3><p>Pont ezen a hétvégén van a <a href="https://www.festivaldulivredeparis.fr/">Festival du Livre de Paris</a>, írókkal és dedikálással. A „Könyvek és könyvtárak” útitervben szombat délelőtt szerepel, de a másik kettőbe is belefér. Jegy márciustól, csak online.</p></div>
+<div><h3>A két választási forduló között</h3><p>Az elnökválasztás első fordulója egy héttel korábban, április 11-én van, így a választási esték elkerülnek titeket. Tüntetés ettől még lehet, indulás előtt nézz rá a hírekre. <a href="https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1">Élysée-közlemény</a></p></div>
+<div><h3>A Wizz hazaútja csapda</h3><p>Vasárnap 9:10-kor indul, így elveszne a harmadik nap. Oda Wizz, vissza easyJet: két teljes nap és egy fél, két főre 108 459 Ft.</p></div></div></section>
+
+<section id="utiterv"><h2>Válassz útitervet</h2><p class="lead">A választás átírja a szállásokat, a programot, a térképet és az összeget. Az ár a kiválasztott repülővel és az első szállással értendő, két főre.</p><div class="vars" id="vars"></div><div class="pros" id="pros"></div></section>
+
+<section id="repulo"><h2>Repülő Budapestről</h2><p class="lead">Közvetlen járatok, két főre, oda-vissza.</p><div class="opts" id="flights"></div></section>
+
+<section id="szallas"><h2>Szállás</h2><div class="opts" id="hotels"></div></section>
+
+<section id="program"><h2 id="ptitle"></h2><div class="row days" id="days"></div><div class="note" id="fnote"></div><div class="plan"><div id="stops"></div><div id="map" aria-label="A nap térképe"></div></div></section>
+
+<section id="belepok"><h2>Belépők</h2><p class="lead" id="tsum"></p><div class="tickets" id="tickets"></div><div class="note"><b>Paris Museum Pass?</b> Ne vegyétek meg. A két napos 85 € fejenként, ti a választott múzeumokra legfeljebb 54 €-t költötök.</div></section>
+
+<section id="biztonsag"><h2>Biztonság</h2><div class="two"><div><p>2026 októberében komoly zavargások voltak, a République és a Les Halles körül éjszakai kijárási tilalommal, és december 21-én is volt rongálás egy, a République felől induló menetben. A bal part belső kerületei viszont a város nyugodtabb részei.</p>
+<ul><li><b>Éjjel is jó választás:</b> Saint-Germain (6.), a 7. kerület és a Panthéon környéke (5.).</li><li><b>Este kerüld:</b> République, Les Halles, Gare du Nord és környéke. A Bastille tüntetéskor gyülekezőhely lehet.</li><li><b>A valódi kockázat a zsebtolvaj:</b> metró, Louvre, Notre-Dame, kávéházi terasz. A telefon ne maradjon az asztalon.</li><li><b>Tüntetésnél</b> fordulj be egy mellékutcába, és menj másfelé. Segélyhívó: 112.</li><li>A magyar külügy a legenyhébb, IV. kategóriába sorolja Franciaországot, de említi a tüntetéseket. <a href="https://konzinfo.mfa.gov.hu/en/travel-tips-by-country/france">Konzinfo</a></li></ul></div>
+<div><h3>Erőszakos lopások száma, 2025</h3><p class="meta">Fegyver nélküli, rendőrségen rögzített esetek kerületenként. Zöld: ahol a szállodák vannak. A kerületi bontás tájékoztató jellegű.</p><div class="bars" id="bars"></div><p class="meta">Az egész városban 9 809 (2023), 7 432 (2024), 7 268 (2025), tehát javul. <a href="https://www.data.gouv.fr/datasets/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales">SSMSI, data.gouv.fr</a></p></div></div></section>
+
+<section id="kozlekedes"><h2>Közlekedés</h2><div class="two"><div><h3>Mennyibe kerül 2027-ben</h3><table><tr><td>Metró, RER, vonat, egy út</td><td>2,60 €</td></tr><tr><td>Busz, villamos, egy út</td><td>2,10 €</td></tr><tr><td>Reptéri jegy, Orly vagy CDG</td><td>14,90 €</td></tr><tr><td>Napijegy (Navigo Jour), reptér nélkül</td><td>12,60 €</td></tr><tr><td>Hivatalos taxi, CDG és bal part</td><td>65 €</td></tr><tr><td>Hivatalos taxi, CDG és jobb part</td><td>56 €</td></tr><tr><td>Hivatalos taxi, Orly és bal part</td><td>36 €</td></tr></table><p class="meta">A taxiárak a 2026-os fix tarifák, 2027-ben változhatnak. <a href="https://www.service-public.gouv.fr/particuliers/actualites/A18679?lang=fr">Jegyárak</a>, <a href="https://www.service-public.gouv.fr/particuliers/actualites/A15396?lang=fr">taxi</a></p></div>
+<div><h3>Jó tudni</h3><ul><li><b>Jegy telefonon:</b> az Île-de-France Mobilités vagy a Bonjour RATP appban. A papírjegy a metrókapuknál már nem működik.</li><li><b>Fejenként külön jegy kell,</b> külön kártyán vagy telefonon. A metrókapu bankkártyát általában még nem fogad.</li><li><b>Orlyból a 14-es metró</b> nagyjából 25 perc alatt a Châtelet-nél van.</li><li><b>Hazafelé a CDG-re taxi:</b> fix áras, a szálloda hívja. Csak a kijelölt taxisorba állj, a csarnokban megszólító sofőrt hagyd ott.</li><li><b>A RER B-n</b> esténként 22:45-től gyakran karbantartás van a CDG felé. Az áprilisi menetrend még nem jelent meg.</li><li><b>Terminálok:</b> a CDG 2027. március 16-án átszámozza őket. A beszállókártyát nézd, ne a régi cikkeket.</li><li><b>Utolsó metró</b> pénteken és szombaton 2:15 körül.</li><li>A programok nagyrészt gyalogosak. Napi egy-két jegy elég, napijegy nem kell.</li></ul></div></div></section>
+
+<section id="tippek"><h2>Hasznos tippek</h2><div class="tips">
+<div><h3>Bonjour, mindenhol</h3><p>Boltba, kávézóba, taxiba belépve ez az első szó. Enélkül hűvösebb a kiszolgálás.</p></div>
+<div><h3>Une carafe d’eau</h3><p>Így kérsz ingyen csapvizet. Ha csak vizet mondasz, fizetős palackot hozhatnak.</p></div>
+<div><h3>Borravaló</h3><p>A kiszolgálás benne van az árban. Jó vacsora után pár euró kedves gesztus, nem kötelező.</p></div>
+<div><h3>Ebédelj menüt</h3><p>Délben a „formule” ugyanabban a konyhában általában olcsóbb, mint este à la carte.</p></div>
+<div><h3>A pult olcsóbb</h3><p>A kávé állva, a pultnál sok helyen kevesebbe kerül, mint a teraszon.</p></div>
+<div><h3>Louvre péntek este</h3><p>21 óráig van nyitva. Foglalj 18 óra körülre, és csak egy szárnyat nézzetek meg.</p></div>
+<div><h3>Delacroix a Louvre-jeggyel</h3><p>A Louvre-jegy aznap és másnap a Delacroix-múzeumba is beenged, külön fizetés nélkül.</p></div>
+<div><h3>Naplemente 20:44-kor</h3><p>Április 17-én a Vert-Galant tér csúcsa és a Pont des Arts a két legszebb hely hozzá. Este kabát kell, az áprilisi átlagos minimum 8 fok.</p></div></div>
+<div class="note">Hasznos appok: <b>Île-de-France Mobilités</b> (jegy, útvonal), <b>Citymapper</b> (metrókijáratok), <b>TheFork</b> (asztalfoglalás), <b>G7</b> (hivatalos taxi).</div></section>
+
+<section id="foglalas"><h2>Teendők sorrendben</h2><ul class="chk" id="chk"></ul></section>
+
+<section><h2>Források</h2><p class="lead">Az árak naponta változnak, a nyitvatartást foglaláskor ellenőrizd.</p><ul class="src" id="src"></ul><p class="meta">Városképek: Wikimedia Commons, a képre kattintva látszik a szerző és a licenc. Szállás- és étteremfotók: a szállodák és éttermek saját oldalai.</p></section>
+</main>
+<div class="total"><div class="w"><div class="hide"><small>Repülő</small><b id="tf"></b></div><div class="hide"><small>Szállás</small><b id="th"></b></div><div class="hide"><small>Helyi költés, becslés</small><b id="tl"></b></div><div class="sum"><small id="tn"></small><b id="ts"></b></div></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>const EUR_HUF = 365.58;
+const ARRIVAL_DAY = 16;
+const STAY_QUERY = '.en-gb.html?checkin=2027-04-16&checkout=2027-04-18&group_adults=2&no_rooms=1&selected_currency=HUF';
+const flightSearch = (q) => 'https://www.google.com/travel/flights?curr=HUF&hl=hu&gl=HU&q=' + encodeURIComponent(q);
+const ROUND_TRIP = flightSearch('Flights from BUD to Paris on 2027-04-16 through 2027-04-18 nonstop 2 adults');
+const commons = (hash, file, width = 960) => [
+  `https://thumb.wikimedia.org/wikipedia/commons/thumb/${hash}/${encodeURIComponent(file)}/${width}px-${encodeURIComponent(file)}`,
+  'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file),
+];
+const zenchef = (path, page) => [`https://ugc.zenchef.com/${path}.website.jpg`, page];
+
+const PHOTOS = {
+  hero: commons('d/d1', 'Pont_des_Arts,_6e_Arrondissement,_Paris_(HDR)_20140320_1.jpg', 1920),
+  bac: commons('6/6d', 'Rue_Bac_-_Paris_VII_(FR75)_-_2021-08-07_-_1.jpg'),
+  magots: commons('c/c8', 'Les_Deux_Magots,_25_September_2019.jpg'),
+  medicis: commons('e/eb', 'Jardín_de_Luxemburgo,_París,_Francia,_2022-10-29,_DD_99.jpg'),
+  louvre: commons('6/66', 'Louvre_Museum_Wikimedia_Commons.jpg'),
+  procope: zenchef('2/5/0/6/8/2/1/5/1/3/7/1/9/1730300919_425/2c9e0a38516821f8188ceb73ce1278f9', 'https://www.procope.com/'),
+  rodin: commons('d/dd', 'Le_musée_Rodin.jpg'),
+  delacroix: commons('5/52', 'Musée_Delacroix_paris_Jardin_1.jpg'),
+  mazarine: commons('6/69', 'Bibliothèque_Mazarine_1.jpg'),
+  orsay: commons('7/7c', "Musée_d'Orsay,_North-West_view,_Paris_7e_140402.jpg"),
+  sulpice: commons('2/2a', 'Église_Saint-Sulpice_-_Façade_-_Février_2025.jpg'),
+  nympheas: commons('4/4b', 'Reflections_of_Clouds_on_the_Water-Lily_Pond.jpg'),
+  pantheon: commons('8/80', 'Pantheon_of_Paris_007.JPG'),
+  shakespeare: commons('b/be', 'Shakespeare_and_Company_bookstore,_Paris_13_August_2013.jpg'),
+  chapelle: commons('7/70', 'Sainte_Chapelle_-_Upper_level_1.jpg'),
+  dauphine: commons('4/4b', 'Paris,_de_place_en_place_-_Place_Dauphine_01_-_YouTube.png'),
+  cluny: commons('2/21', 'Paris_2012-aout-0006-2-Hotel-de-Cluny.jpg'),
+  bsg: commons('7/7c', 'Salle_de_lecture_Bibliotheque_Sainte-Genevieve_n03.jpg'),
+  luxembourg: commons('9/92', 'LuxembourgMontparnasse.JPG'),
+  royal: commons('c/ce', 'Jardins_du_Palais_Royal.JPG'),
+  stpaul: commons('5/59', 'Village_Saint-Paul_Cour_Rabelais.jpg'),
+  vosges: commons('7/7e', 'Paris_3e_Place_des_Vosges_Arcades_896.jpg'),
+  sully: commons('8/87', 'P1200929_Paris_IV_hotel_de_Sully_rwk.jpg'),
+  carnavalet: commons('c/c6', 'Cour_Louis_XIV_au_Musée_Carnavalet_à_Paris_le_30_septembre_2016_-_17.jpg'),
+  notredame: commons('a/af', 'Notre-Dame_de_Paris_2013-07-24.jpg'),
+  bouquinistes: commons('8/8e', 'Bouquinistes_seine2.jpg'),
+  berthillon: commons('3/3f', 'Paris_Berthillon,_12_July_2003.jpg'),
+  buren: commons('c/cd', 'Palais_Royal_et_les_Colonnes_de_Buren.jpg'),
+  vertgalant: commons('2/28', 'Le_Vert_galant.jpg'),
+  festival: commons('2/28', "Grande_verrière_du_Grand_Palais_lors_de_l'opération_La_nef_est_à_vous,_juin_2018_(5).jpg"),
+  brasserie: ['https://lanouvellegarde.com/wp-content/uploads/Brasserie-Des-Pres-lieu-photo-2-1024x781.jpg', 'https://lanouvellegarde.com/fr/brasserie-des-pres/'],
+  baillotte: ['https://www.restaurantbaillotte.fr/i/baillotte/3/6/1/0/4/6/1/5/0/3/5/4/0/1719222687_291/4a1f6d9e5dcf005daf063993786a6247.small_original.jpg', 'https://www.restaurantbaillotte.fr/'],
+  perches: ['https://static.wixstatic.com/media/0979fa_ef247febc2b8446187b97f389c6290d8~mv2.jpg/v1/fill/w_960,h_680,al_c,q_80/a.jpg', 'https://www.auxperches.com/'],
+  cremerie: ['https://uniiti.com/images/shops/slides/892b6d2c9fad0e357e45b8d043db6bbcfed798e0.jpeg', 'https://lagrandecremerie-paris.fr/fr'],
+  antiquaires: ['https://lesantiquaires.net/media/photo_7.jpg', 'https://lesantiquaires.net/'],
+  jozi: ['https://jozi-cafe.com/cdn/shop/t/6/assets/jozi-brunch.webp', 'https://jozi-cafe.com/'],
+  pienoir: ['https://lapienoir.com/images/VisuelsVibes_01.jpg', 'https://lapienoir.com/'],
+  livres: ['https://static.showit.co/1200/KM-s6Ngb5z7Hg_hgYGCq4Q/286137/bistro_des_livres_cozy.jpg', 'https://bistrodeslettres.com/bistro-des-livres'],
+  papilles: ['https://images.squarespace-cdn.com/content/v1/542da23ee4b08840e84fde42/1599575587744-ZO9K8YK4PRY3T1S1686O/papilles_bistrots2.jpg?format=1000w', 'https://www.lespapillesparis.fr/'],
+  coupechou: ['https://cdn.prod.website-files.com/5e6a2ea265f9f1264938a720/602417fb3fcbd5628e841ad3_lecoupechou45-1000-520.jpg', 'https://www.lecoupechou.com/'],
+  rocaille: ['https://www.rocaillerestaurant.com/i/rocaille-bistrot-terrasse-vins/uploaded-files/365479/zensite/qnarebsAYgrTGz7B8T5biYYPkf80YvNceQr77oLq.small_original.jpg', 'https://www.rocaillerestaurant.com/'],
+  vaudeville: ['https://www.vaudevilleparis.com/i/brasserie-vaudeville/2/5/0/1/9/2/1/5/0/8/5/0/8/1638883575_271/b1dbce0093965c34933074b455b05142.small_original.jpg', 'https://www.vaudevilleparis.com/'],
+  abel: ['https://cafeabel.fr/og-image.jpg', 'https://cafeabel.fr/'],
+  cache: ['https://cdn.website.dish.co/media/77/dc/5137310/BISTROT-CACHE-Facade-jpg.jpg', 'https://bistrotcache.eatbu.com/?lang=fr'],
+  tournelles: ['https://www.bistrotdestournelles.com/i/bistrot-des-tournelles/3/5/8/3/0/5/1/5/1/6/8/2/7/1687946246_166/027100c1fca1748f82eacb7ac2eb788e.small_original.jpg', 'https://www.bistrotdestournelles.com/'],
+  colimacon: ['https://le-colimacon.fr/wp-content/uploads/2022/07/LeColimacon-Homepage-Bistro-Cote-de-Beouf-Frites-Vin-min.jpg', 'https://le-colimacon.fr/'],
+};
+
+const FLIGHTS = [
+  { name: 'Két teljes nap, a legolcsóbban', price: 108459, out: 'P 6:10 → 8:35, Orly, Wizz Air', back: 'V 17:40 → 20:00, CDG, easyJet', note: 'Két külön egyirányú jegy. Csak ülés alá férő táska van benne.', from: '10:30', until: '14:15',
+    links: [['Oda', flightSearch('One way flights from BUD to Paris on 2027-04-16 nonstop 2 adults')], ['Vissza', flightSearch('One way flights from Paris to BUD on 2027-04-18 nonstop 2 adults')]] },
+  { name: 'Délutáni indulás', price: 176878, out: 'P 14:25 → 16:45, CDG, easyJet', back: 'V 17:40 → 20:00, CDG, easyJet', note: 'Ha pénteken délelőtt még dolgoztok. A nappal elvész, este hét körül kezdődik a hétvége. Csak ülés alá férő táska van benne.', from: '18:45', until: '14:15', links: [['Megnézem', ROUND_TRIP]] },
+  { name: 'A legkényelmesebb', price: 281200, out: 'P 6:15 → 8:50, CDG, Air France', back: 'V 20:50 → 23:00, CDG, Air France', note: 'Rendes kézipoggyász is jár hozzá, és a vasárnap délután is a tiétek.', from: '10:45', until: '17:00', links: [['Megnézem', ROUND_TRIP]] },
+];
+
+const NEED = { ahead: 'Előre vedd meg', door: 'Elég a helyszínen', free: 'Ingyenes' };
+
+const TICKETS = {
+  louvre: { name: 'Louvre', price: '22 €', need: 'ahead', url: 'https://ticket.louvre.fr/en', note: 'Időpontra szól, és ekkor Párizsban tavaszi szünet van, ezért hamar betelhet. Ez az EGT-lakosok ára, másoknak 32 €, ezért legyen nálatok igazolvány. A jegy aznap és másnap a Delacroix-múzeumba is érvényes. Csak a hivatalos oldalon vedd, sok a hamis jegyoldal.' },
+  delacroix: { name: 'Delacroix-múzeum', price: '0 € a Louvre-jeggyel', need: 'free', url: 'https://www.louvre.fr/en/visit/hours-admission', note: 'A Louvre-látogatás napján és másnap ingyen beenged. Külön jeggyel 9 €.' },
+  rodinOrsay: { name: 'Rodin + Orsay közös jegy', price: '25 €', need: 'ahead', url: 'https://billetterie.musee-orsay.fr/', note: 'Külön 14 + 16 € lenne, így fejenként 5 €-t spórolsz. Mindkét múzeumba egyszer enged be, három hónapig érvényes.' },
+  pantheon: { name: 'Panthéon', price: '16 €', need: 'door', url: 'https://tickets.monuments-nationaux.fr/en-GB/families?site=2007056652440400272', note: 'Áprilistól szeptemberig ennyi. 10-től 18:30-ig, utolsó belépés 45 perccel zárás előtt.' },
+  chapelle: { name: 'Sainte-Chapelle', price: '16 €', need: 'ahead', url: 'https://tickets.monuments-nationaux.fr/en-GB/families?site=2035141861660400306', note: 'Kicsi a kápolna, 19 óráig van nyitva, időpontra engednek be, és biztonsági kapu is van. A Conciergerie-vel együtt 23 €, az nem kell hozzá.' },
+  cluny: { name: 'Musée de Cluny', price: '14 €', need: 'door', url: 'https://billetterie.musee-moyenage.fr/fr/billetterie', note: 'Csak akkor, ha marad vasárnap délutánotok.' },
+  orangerie: { name: 'Orangerie', price: 'kb. 12,50 €', need: 'ahead', url: 'https://billetterie.musee-orangerie.fr/', note: 'A múzeum időpontfoglalást ajánl. Az árat a jegyoldalon ellenőrizd.' },
+  notredame: { name: 'Notre-Dame', price: '0 €', need: 'free', url: 'https://resa.notredamedeparis.fr', note: 'Az ingyenes időpont nem kötelező, de rövidebb vele a sor. Aki pénzt kér érte, az csaló.' },
+  hugo: { name: 'Victor Hugo háza', price: 'most fizetős', need: 'door', url: 'https://www.maisonsvictorhugo.paris.fr/en/paris/visit/practical-information', note: 'Máskor ingyenes, de a „Hugo the Decorator” kiállítás alatt jegy kell. Áprilisig változhat, indulás előtt nézd meg.' },
+  carnavalet: { name: 'Musée Carnavalet', price: '0 €', need: 'free', url: 'https://www.carnavalet.paris.fr/visiter/informations-pratiques', note: 'Az állandó kiállítás ingyenes, foglalás nélkül.' },
+  mazarine: { name: 'Bibliothèque Mazarine', price: '0 €', need: 'free', url: 'https://www.bibliotheque-mazarine.fr/fr/pratique/visiter-la-bibliotheque', note: 'Vigyetek igazolványt.' },
+  festival: { name: 'Könyvfesztivál', price: 'kb. 6 €', need: 'ahead', url: 'https://www.festivaldulivredeparis.fr/fr/billetterie', note: 'Csak online jeggyel lehet bemenni, a jegyárusítás 2027 márciusában nyílik. Az ár a 2026-os: előre 6 €, a helyszínen 10 € volt.' },
+  bsg: { name: 'Bibliothèque Sainte-Geneviève', price: '0 €', need: 'free', url: 'https://affluences.com/bsg/reservation', note: 'Ingyenes, de helyet kell foglalni.' },
+};
+
+const HOTELS = {
+  inattendu: { name: 'Hôtel l’Inattendu', slug: 'hotel-inattendu', photo: 'https://api.pulse-cdn.com/api/v1/resize/uploads/5707-inattendu/6c826e17-8c97-4079-8f01-9361acfd8b61.jpg-crop-1024-768-80-webp', room: 'Classic szoba franciaággyal', text: 'Kis szálloda egy mellékutcában, a Luxembourg-kert és a Montparnasse között.', bad: 'apró szobák és zuhany, ingadozó melegvíz, minibár nincs', score: '9,1', reviews: 633, google: [4.9, 221], price: 243600, cancel: 'április 13. előtt', at: [48.84271, 2.33033], address: '11 bis rue Jules Chaplain', area: '6. kerület', taxiEur: 65 },
+  louison: { name: 'Hotel Louison', slug: 'avaitic', photo: 'https://cdn.prod.website-files.com/69fb16f23a1e3ab73ee91d79/6a4029ed1d1f9c2bf4416f64_TRADITION%2002_resized-p-1080.webp', room: 'Traditional szoba franciaággyal, 15 m²', text: 'Színes, modern szobák a Saint-Germain déli szélén, metró a közelben.', bad: 'kicsi szobák, néhol érezni a metró rezgését, egy vendég foltos párnát kapott', score: '9,0', reviews: 930, google: [4.6, 819], price: 232465, cancel: 'április 13. előtt', at: [48.84538, 2.32133], address: '105 rue de Vaugirard', area: '6. kerület', taxiEur: 65 },
+  select: { name: 'Select Hotel', slug: 'select-paris', photo: 'https://www.selecthotel.fr/_novaimg/4593918-1416812_0_420_3328_2264_1000_680.jpg', room: 'Standard szoba franciaággyal, a belső télikertre néz', text: 'A Sorbonne terén, szökőkút és kávéházak mellett.', bad: 'egy-egy panasz a takarításra', score: '9,2', reviews: 2914, stars: [452, 166, 33, 10, 14], price: 237610, cancel: 'április 14. előtt', at: [48.84847, 2.34256], address: '1 place de la Sorbonne', area: '5. kerület', taxiEur: 65 },
+  autre: { name: 'Une Autre Chambre', slug: 'une-autre-chambre', photo: 'https://api.pulse-cdn.com/api/v1/images/img_SJW2yAvo3Dd5/resize?w=1920&h=0&mode=resize&q=80&f=webp', room: 'Superior szoba franciaággyal, 15 m², udvarra néz', text: 'Nagyon kényelmes ágyak, kedves személyzet.', bad: 'kicsi szobák, a minibárt felszámolják', score: '9,3', reviews: 354, stars: [147, 10, 0, 0, 0], price: 231100, cancel: 'április 14. előtt', at: [48.86509, 2.3566], address: '3 rue Bailly', area: '3. kerület', taxiEur: 56 },
+  favart: { name: 'Hôtel Maison Favart', slug: 'favart', photo: 'https://cdn.prod.website-files.com/67c8152143e7796b1ae3e3aa/67c8152143e7796b1ae3e736_lamaisonfavart-hotel-paris-chambre-header-p-1080.jpg', room: 'Classic szoba nagy franciaággyal, 15 m²', text: 'Színházi hangulatú szobák az Opéra-Comique mellett.', bad: 'érkezéskor letétet kérhetnek, néhány vendég szerint drága ahhoz, amit ad', score: '9,2', reviews: 521, google: [4.7, 576], price: 241740, cancel: null, at: [48.87078, 2.33733], address: '5 rue de Marivaux', area: '2. kerület', taxiEur: 56 },
+  gramont: { name: 'Hôtel Gramont', slug: 'gramont-opera', photo: 'https://hapi.mmcreation.com/hapidam/41506ed8-3166-4265-9e54-7d595bd89ebe/Hotel_Gramont_Chambre_Classique_11.jpg?w=960&h=960&mode=ratio&coi=50%2C50', room: 'Classic szoba, egy vagy két ággyal', text: 'Kis szálloda az Opera közelében, dicsért reggelivel.', bad: 'nagyon kicsi szobák és fürdők', score: '9,0', reviews: 949, google: [4.5, 614], price: 240865, cancel: null, at: [48.87059, 2.33692], address: '22 rue de Gramont', area: '2. kerület', taxiEur: 56 },
+};
+
+const VARIANTS = [
+  {
+    id: 'germain', name: 'Írók és kávéházak', area: 'Saint-Germain-des-Prés, 6. és 7. kerület', photo: 'magots', blurb: 'Kávéházak, galériák, Rodin kertje. Este is nyugodt környék.', ticketsEur: 94,
+    pro: '<b>Előnye:</b> nyugodt környék, szinte minden gyalog elérhető.',
+    con: '<b>Hátrány:</b> a híres kávéházak drágák és zsúfoltak. A szobák itt is kicsik.',
+    hotels: [HOTELS.inattendu, HOTELS.louison, HOTELS.select, HOTELS.favart, HOTELS.gramont, HOTELS.autre],
+    days: [
+      [
+        { time: '10:30', title: 'Csomag le, kávé: Blondie', text: 'Kis specialty kávézó a rue du Bacon, galériák és antikváriumok között. A csomagot kérésre bejelentkezés előtt is elteszik a szállodában.', photo: 'bac', nearby: true, stars: [476, 69, 7, 8, 14], at: [48.85845, 2.32841], map: 'Blondie Coffee Shop, 14 rue du Bac, Paris', links: [['Honlap', 'https://cafeblondie.com/']] },
+        { time: '12:00', title: 'Séta: Les Deux Magots előtt', text: 'Sartre és Beauvoir törzshelye. Elég kívülről megnézni.', photo: 'magots', at: [48.85389, 2.33306], map: 'Les Deux Magots, Paris', links: [] },
+        { time: '13:00', title: 'Ebéd: Brasserie des Prés', text: 'Népszerű brasserie egy macskaköves kis átjáróban. Ebéd 14:30-ig.', photo: 'brasserie', stars: [8562, 1111, 299, 169, 250], at: [48.85292, 2.33913], map: 'Brasserie des Prés, 6 cour du Commerce Saint-André, Paris', links: [['Foglalás', 'https://www.sevenrooms.com/explore/brasseriedespres/reservations/create/search/'], ['Honlap', 'https://lanouvellegarde.com/fr/brasserie-des-pres/']] },
+        { time: '14:30', title: 'Luxembourg-kert', text: 'Zöld fémszékek és a Medici-kút árnyéka. Utána pihenő a szállodában.', photo: 'medicis', at: [48.84806, 2.33917], map: 'Fontaine Médicis, Paris', links: [] },
+        { time: '18:00', title: 'Louvre, esti nyitvatartás', text: 'Péntekenként 21 óráig. Egy szárny bőven elég.', photo: 'louvre', ticket: 'louvre', at: [48.86093, 2.3359], map: 'Musée du Louvre, Paris', links: [] },
+        { time: '20:45', title: 'Vacsora: Le Procope', text: 'A Pont des Arts-on át sétáltok ide. 1686-ban alapították, Voltaire kávéháza volt. Esti menü 49,50 €.', photo: 'procope', google: [4.5, 30589], at: [48.85306, 2.33875], map: 'Le Procope, Paris', links: [['Foglalás', 'https://www.procope.com/o/reserver/'], ['Étlap', 'https://www.procope.com/menus-carte/']] },
+      ],
+      [
+        { time: '10:00', title: 'Rodin-múzeum és kertje', text: 'Szobrok a szabadban, egy palota kertjében.', photo: 'rodin', ticket: 'rodinOrsay', at: [48.85528, 2.31583], map: 'Musée Rodin, Paris', links: [['Honlap', 'https://www.musee-rodin.fr/en/plan-your-visit/plan-your-visit-musee-rodin']] },
+        { time: '12:30', title: 'Ebéd: Baillotte', text: 'Kis mai francia étterem a rue du Dragonon. Ebéd 14 óráig. Tartalék, ha nincs asztal: Semilla.', photo: 'baillotte', stars: [528, 53, 16, 6, 7], at: [48.85348, 2.33097], map: 'Baillotte, 16 rue du Dragon, Paris', links: [['Foglalás', 'https://www.restaurantbaillotte.fr/']] },
+        { time: '14:15', title: 'Delacroix műterme', text: 'Eldugott kert és műterem a Furstemberg térnél, Párizs egyik legszebb kis terén.', photo: 'delacroix', ticket: 'delacroix', at: [48.8546, 2.3354], map: 'Musée national Eugène-Delacroix, Paris', links: [['Honlap', 'https://www.musee-delacroix.fr/visit']] },
+        { time: '16:00', title: 'Bibliothèque Mazarine', text: 'Franciaország legrégebbi nyilvános könyvtára, 18 óráig. Utána pihenő.', photo: 'mazarine', ticket: 'mazarine', at: [48.85729, 2.33736], map: 'Bibliothèque Mazarine, Paris', links: [] },
+        { time: '19:30', title: 'Vacsora: Aux Perchés', text: 'Bisztró a Saint-Sulpice és a Luxembourg-kert között. Főételek 23–32 €.', photo: 'perches', stars: [786, 108, 23, 9, 9], at: [48.84929, 2.33487], map: 'Aux Perchés, 25 rue Servandoni, Paris', links: [['Foglalás', 'https://www.auxperches.com/']] },
+        { time: '21:30', title: 'Bor: La Grande Crèmerie', text: 'Kis borbár a negyed közepén, éjfélig.', photo: 'cremerie', stars: [930, 80, 44, 28, 33], at: [48.85339, 2.33786], map: 'La Grande Crèmerie, 8 rue Grégoire de Tours, Paris', links: [['Foglalás', 'https://lagrandecremerie-paris.fr/fr']] },
+      ],
+      [
+        { time: '9:30', title: 'Musée d’Orsay', text: 'Impresszionisták egy régi pályaudvarban, tavasszal Vuillard-kiállítással.', photo: 'orsay', ticket: 'rodinOrsay', at: [48.86, 2.3265], map: "Musée d'Orsay, Paris", links: [['Kiállítás', 'https://www.paris.fr/evenements/vuillard-theatres-intimes-127370']] },
+        { time: '11:45', title: 'Biopiac és Saint-Sulpice', text: 'Sajt, osztriga, virág a boulevard Raspailon, vasárnap 14:30-ig.', photo: 'sulpice', at: [48.8497, 2.3273], map: 'Marché biologique Raspail, Paris', links: [['Piac', 'https://www.paris.fr/lieux/marche-biologique-raspail-4515']] },
+        { time: '12:45', title: 'Búcsúebéd: Les Antiquaires', text: 'Hangulatos brasserie a rue du Bac elején, egész nap meleg konyhával.', photo: 'antiquaires', stars: [11098, 1654, 536, 227, 444], at: [48.85862, 2.32874], map: 'Les Antiquaires, 13 rue du Bac, Paris', links: [['Étlap és foglalás', 'https://lesantiquaires.net/']] },
+        { time: '15:00', extra: true, title: 'Ráadás: Orangerie', text: 'Monet tavirózsái két ovális teremben. 18 óráig.', photo: 'nympheas', ticket: 'orangerie', at: [48.86386, 2.32227], map: "Musée de l'Orangerie, Paris", links: [] },
+      ],
+    ],
+  },
+  {
+    id: 'latin', name: 'Könyvek és könyvtárak', area: 'Quartier Latin, 5. kerület', photo: 'bsg', blurb: 'Sorbonne, Panthéon, Shakespeare and Company és a párizsi könyvfesztivál.', ticketsEur: 120,
+    pro: '<b>Előnye:</b> pont ezen a hétvégén van a könyvfesztivál. Élénk diáknegyed, és 2025-ben itt volt a legkevesebb erőszakos lopás a városban.',
+    con: '<b>Hátrány:</b> dombos, és a Saint-Michel környéke este turistás.',
+    hotels: [HOTELS.select, HOTELS.inattendu, HOTELS.louison, HOTELS.autre, HOTELS.gramont, HOTELS.favart],
+    days: [
+      [
+        { time: '10:30', title: 'Kávé és reggeli: JOZI Brunch', text: 'A Panthéon mellett, foglalás nincs. Szombaton és vasárnap 9-től ide jöjjetek reggelizni is.', photo: 'jozi', stars: [2004, 259, 100, 56, 68], at: [48.84787, 2.34706], map: 'JOZI Brunch Panthéon, 3 rue Valette, Paris', links: [['Honlap', 'https://jozi-cafe.com/']] },
+        { time: '11:30', title: 'Panthéon és Saint-Étienne-du-Mont', text: 'Hugo, Zola, Voltaire és Curie nyughelye, mellette egy csipkés kőszentély.', photo: 'pantheon', ticket: 'pantheon', at: [48.84611, 2.34583], map: 'Panthéon, Paris', links: [['Honlap', 'https://www.paris-pantheon.fr/visiter/informations-pratiques']] },
+        { time: '13:00', title: 'Ebéd: La Pie Noir', text: 'Francia konyha breton ízekkel, a domboldalon. Ebéd 14:45-ig.', photo: 'pienoir', stars: [2213, 292, 68, 19, 26], at: [48.84929, 2.34889], map: 'La Pie Noir, 5 rue de la Montagne Sainte-Geneviève, Paris', links: [['Foglalás', 'https://lapienoir.com/']] },
+        { time: '16:15', title: 'Sainte-Chapelle', text: 'Előtte pihenő. Tizenöt óriási ólomüveg ablak egy kis gótikus kápolnában.', photo: 'chapelle', ticket: 'chapelle', at: [48.85528, 2.345], map: 'Sainte-Chapelle, Paris', links: [['Honlap', 'https://www.sainte-chapelle.fr/en/visit/practical-information']] },
+        { time: '17:15', title: 'Place Dauphine és Pont Neuf', text: 'Háromszögletű, csendes tér a sziget csúcsán, mögötte a Vert-Galant park.', photo: 'dauphine', at: [48.85654, 2.34243], map: 'Place Dauphine, Paris', links: [] },
+        { time: '18:15', title: 'Shakespeare and Company', text: 'Angol könyvesbolt a Notre-Dame-mal szemben, a rakparton a bouquinisták zöld ládái.', photo: 'shakespeare', at: [48.8525, 2.34694], map: 'Shakespeare and Company, Paris', links: [['Nyitvatartás', 'https://www.shakespeareandcompany.com/page/31/contact-us']] },
+        { time: '19:30', title: 'Vacsora: Bistro des Livres', text: 'Könyvekkel bélelt bisztró egy sarokra a könyvesbolttól. Konyha 22:30-ig.', photo: 'livres', stars: [1610, 172, 78, 30, 50], at: [48.85167, 2.34702], map: 'Bistro des Livres, 44 rue Galande, Paris', links: [['Foglalás', 'https://bistrodeslettres.com/bistro-des-livres']] },
+      ],
+      [
+        { time: '10:15', title: 'Festival du Livre de Paris', text: 'A nagy párizsi könyvfesztivál a Grand Palais üvegkupolája alatt, írókkal és dedikálással. Két óra elég belőle.', photo: 'festival', ticket: 'festival', at: [48.86611, 2.3125], map: 'Grand Palais, Paris', links: [['Honlap', 'https://www.festivaldulivredeparis.fr/']] },
+        { time: '13:00', title: 'Ebéd: Les Papilles', text: 'Borbolt és bisztró egyben. Egyetlen menü van, választék nélkül, a bort a polcról veszitek le. Ebéd 14 óráig.', photo: 'papilles', stars: [1021, 189, 43, 24, 30], at: [48.8446, 2.34174], map: 'Les Papilles, 30 rue Gay-Lussac, Paris', links: [['Honlap', 'https://www.lespapillesparis.fr/']] },
+        { time: '15:00', title: 'Bibliothèque Sainte-Geneviève', text: 'Labrouste vasvázas olvasóterme. Séta szombaton 15 és 17 óra között.', photo: 'bsg', ticket: 'bsg', at: [48.84694, 2.34583], map: 'Bibliothèque Sainte-Geneviève, Paris', links: [['Infó', 'https://www.bsg.univ-paris3.fr/iguana/www.main.cls?surl=visiter']] },
+        { time: '16:30', title: 'Luxembourg-kert', text: 'Zöld fémszékek a nagy medence körül. Utána pihenő.', photo: 'luxembourg', at: [48.84694, 2.33694], map: 'Jardin du Luxembourg, Paris', links: [] },
+        { time: '19:45', title: 'Vacsora: Le Coupe-Chou', text: 'Régi ház a Sorbonne mögött, kandallóval. Kérjétek a kandallós szintet.', photo: 'coupechou', stars: [2269, 382, 143, 77, 57], at: [48.84848, 2.34633], map: 'Le Coupe-Chou, 11 rue de Lanneau, Paris', links: [['Foglalás', 'https://www.lecoupechou.com/']] },
+        { time: '21:45', title: 'Bor: Rocaille', text: 'Borbár terasszal egy szűk középkori utcában, 23 óráig.', photo: 'rocaille', stars: [620, 34, 16, 10, 31], at: [48.85185, 2.34468], map: 'Rocaille, 24 rue de la Parcheminerie, Paris', links: [['Foglalás', 'https://www.rocaillerestaurant.com/']] },
+      ],
+      [
+        { time: '9:00', title: 'Louvre nyitásra', text: 'Az első időponttal a legnyugodtabb.', photo: 'louvre', ticket: 'louvre', at: [48.86093, 2.3359], map: 'Musée du Louvre, Paris', links: [] },
+        { time: '11:30', title: 'Palais-Royal és Galerie Vivienne', text: 'Hársfasorok, árkádok, majd egy mozaikpadlós üvegpasszázs.', photo: 'royal', at: [48.86498, 2.33775], map: 'Jardin du Palais-Royal, Paris', links: [['Galerie Vivienne', 'https://galerievivienne.paris/fr/accueil/']] },
+        { time: '12:30', title: 'Búcsúebéd: Vaudeville', text: 'Elegáns, klasszikus brasserie a régi tőzsdével szemben, egész nap nyitva.', photo: 'vaudeville', stars: [4629, 959, 273, 115, 203], at: [48.86923, 2.34017], map: 'Brasserie Vaudeville, 29 rue Vivienne, Paris', links: [['Étlap és foglalás', 'https://www.vaudevilleparis.com/']] },
+        { time: '15:00', extra: true, title: 'Ráadás: Musée de Cluny', text: 'Középkori palota, benne a Hölgy az egyszarvúval. 18:15-ig.', photo: 'cluny', ticket: 'cluny', at: [48.85056, 2.34333], map: 'Musée de Cluny, Paris', links: [] },
+      ],
+    ],
+  },
+  {
+    id: 'marais', name: 'Paloták és szigetek', area: 'Marais és Île Saint-Louis, 3. és 4. kerület', photo: 'vosges', blurb: 'Reneszánsz udvarok, Victor Hugo háza, fagyi a szigeten.', ticketsEur: 69,
+    pro: '<b>Előnye:</b> hangulatos utcák, amelyek vasárnap is élnek, amikor máshol sok bolt zárva van.',
+    con: '<b>Hátrány:</b> a negyed északi széle közel van a République térhez, ahol gyakran tüntetnek.',
+    hotels: [HOTELS.autre, HOTELS.favart, HOTELS.gramont, HOTELS.select, HOTELS.inattendu, HOTELS.louison],
+    days: [
+      [
+        { time: '10:30', title: 'Kávé és reggeli: Café Abel', text: 'Kis kávézó a Village Saint-Paul közelében. Szombaton és vasárnap 9-től reggelire is jó.', photo: 'abel', stars: [1061, 92, 29, 42, 47], at: [48.85393, 2.36354], map: "Café Abel, 2 rue de l'Hôtel Saint-Paul, Paris", links: [['Honlap', 'https://cafeabel.fr/']] },
+        { time: '11:30', title: 'Village Saint-Paul és Place des Vosges', text: 'Egymásba nyíló udvarok, aztán vörös téglás árkádok. A tér sarkán Victor Hugo háza.', photo: 'vosges', ticket: 'hugo', at: [48.85486, 2.36611], map: 'Place des Vosges, Paris', links: [['Village Saint-Paul', 'https://www.offi.fr/a-travers-paris/village-saint-paul-3375.html']] },
+        { time: '13:00', title: 'Ebéd: Au Bourguignon du Marais', text: 'Burgundi konyha és borok. Két fogás 25 €, három 30 €.', photo: 'sully', nearby: true, stars: [3571, 768, 245, 77, 128], at: [48.85544, 2.35759], map: 'Au Bourguignon du Marais, Paris', links: [['Honlap', 'https://aubourguignondumarais.fr/']] },
+        { time: '14:45', title: 'Musée Carnavalet', text: 'Párizs története palotákban, köztük Proust szobájával. Utána pihenő.', photo: 'carnavalet', ticket: 'carnavalet', at: [48.8575, 2.36222], map: 'Musée Carnavalet, Paris', links: [] },
+        { time: '18:00', title: 'Louvre, esti nyitvatartás', text: 'Péntekenként 21 óráig. Egy szárny bőven elég.', photo: 'louvre', ticket: 'louvre', at: [48.86093, 2.3359], map: 'Musée du Louvre, Paris', links: [] },
+        { time: '20:45', title: 'Vacsora: Vaudeville', text: 'Elegáns, klasszikus brasserie a régi tőzsdével szemben, 24 óráig.', photo: 'vaudeville', stars: [4629, 959, 273, 115, 203], at: [48.86923, 2.34017], map: 'Brasserie Vaudeville, 29 rue Vivienne, Paris', links: [['Étlap és foglalás', 'https://www.vaudevilleparis.com/']] },
+      ],
+      [
+        { time: '9:45', title: 'Notre-Dame', text: 'Az újranyitott székesegyház.', photo: 'notredame', ticket: 'notredame', at: [48.85306, 2.34972], map: 'Cathédrale Notre-Dame de Paris', links: [] },
+        { time: '11:00', title: 'Bouquinisták és Shakespeare and Company', text: 'Régi könyvek a rakparton, aztán a híres könyvesbolt.', photo: 'bouquinistes', at: [48.8525, 2.34694], map: 'Shakespeare and Company, Paris', links: [['Könyvesbolt', 'https://www.shakespeareandcompany.com/page/31/contact-us']] },
+        { time: '12:45', title: 'Ebéd: Bistrot Caché', text: 'Kis bisztró a Village Saint-Paul mellett, szombaton egész délután nyitva.', photo: 'cache', stars: [609, 80, 28, 12, 21], at: [48.85317, 2.36125], map: 'Bistrot Caché, 13 rue Saint-Paul, Paris', links: [['Foglalás', 'https://bistrotcache.eatbu.com/?lang=fr']] },
+        { time: '14:15', title: 'Berthillon és séta a rakparton', text: 'Fagylalt, aztán a sziget körbe. Utána pihenő.', photo: 'berthillon', google: [4.5, 4786], at: [48.85169, 2.35669], map: 'Berthillon, Paris', links: [['Infó', 'https://www.parisbouge.com/places/2229']] },
+        { time: '19:30', title: 'Vacsora: Bistrot des Tournelles', text: 'Klasszikus bisztró a Place des Vosges közelében. Nehéz helyet kapni, ezt foglaljátok elsőként.', photo: 'tournelles', stars: [1158, 112, 65, 32, 70], at: [48.85414, 2.36742], map: 'Bistrot des Tournelles, 6 rue des Tournelles, Paris', links: [['Foglalás', 'https://www.bistrotdestournelles.com/']] },
+        { time: '21:30', title: 'Bor: La Belle Hortense', text: 'Borbár, amely egyben könyvesbolt. Hétvégén hajnali fél kettőig.', photo: 'stpaul', nearby: true, stars: [286, 91, 22, 7, 14], at: [48.85752, 2.35747], map: 'La Belle Hortense, 31 rue Vieille du Temple, Paris', links: [['Infó', 'https://www.parisbouge.com/places/982']] },
+      ],
+      [
+        { time: '9:30', title: 'Orangerie', text: 'Monet tavirózsái két ovális teremben.', photo: 'nympheas', ticket: 'orangerie', at: [48.86386, 2.32227], map: "Musée de l'Orangerie, Paris", links: [] },
+        { time: '11:00', title: 'Tuileriák és Palais-Royal', text: 'Séta a kerteken át a csíkos oszlopokig.', photo: 'buren', at: [48.86361, 2.33778], map: 'Colonnes de Buren, Paris', links: [] },
+        { time: '12:45', title: 'Búcsúebéd: Le Colimaçon', text: 'Kis bisztró a Marais közepén. A kacsacomb-konfit a híres fogás. Vasárnap 14:30-ig van ebéd.', photo: 'colimacon', stars: [2884, 393, 124, 57, 54], at: [48.85803, 2.35806], map: 'Le Colimaçon, 44 rue Vieille du Temple, Paris', links: [['Foglalás', 'https://le-colimacon.fr/']] },
+        { time: '14:45', extra: true, title: 'Ráadás: Vert-Galant', text: 'Park a sziget csúcsán, lassú séta a rakparton.', photo: 'vertgalant', at: [48.8575, 2.34], map: 'Square du Vert-Galant, Paris', links: [] },
+      ],
+    ],
+  },
+];
+
+const VIOLENT_THEFTS = { 1: 309, 2: 145, 3: 149, 4: 134, 5: 84, 6: 122, 7: 124, 8: 253, 9: 350, 10: 812, 11: 424, 12: 522, 13: 408, 14: 222, 15: 335, 16: 332, 17: 314, 18: 1177, 19: 697, 20: 355 };
+const STAY_DISTRICTS = [2, 3, 5, 6];
+const AVOID_DISTRICTS = [10, 18];
+
+const CHECKLIST = [
+  'Könyvfesztivál-jegy, amint márciusban megnyílik a jegyárusítás.',
+  'Repülő: oda Wizz Air, vissza easyJet, két külön jegy. Nézd meg a kézipoggyász felárát.',
+  'Szálloda. Az ágytípust foglaláskor kérd.',
+  'Louvre-időpont, amint megnyílik az áprilisi naptár. Csak a hivatalos oldalon.',
+  'A többi belépő a „Belépők” rész szerint, az „Előre” jelölésűekkel kezdve.',
+  'Vacsoraasztalok két-három héttel előre, a szombat estével kezdve.',
+  'Érvényes személyi vagy útlevél, európai egészségbiztosítási kártya, utasbiztosítás.',
+  'Az Île-de-France Mobilités app telepítése, jegy a telefonra.',
+  'Indulás előtti héten: tüntetések, sztrájk és terminál ellenőrzése.',
+];
+
+const SOURCES = [
+  ['Értékelések, Google Maps', 'https://www.google.com/maps'],
+  ['Szállodák, Booking.com', 'https://www.booking.com/'],
+  ['Paris Museum Pass árai', 'https://www.parismuseumpass.fr/'],
+  ['Könyvfesztivál, hivatalos oldal', 'https://www.festivaldulivredeparis.fr/'],
+  ['Könyvfesztivál 2026-os jegyára', 'https://www.festivalenfrance.com/festival/festival-du-livre-de-paris'],
+  ['Párizsi iskolai szünet', 'https://vacances-scolaires.com/departement/75-paris'],
+  ['Választás dátuma, Élysée', 'https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1'],
+  ['Járatok és árak, Google Flights', ROUND_TRIP],
+  ['Októberi zavargások, Euronews', 'https://fr.euronews.com/video/2026/10/20/la-police-patrouille-dans-paris-sous-couvre-feu-nocturne'],
+  ['Bűnügyi adatok, SSMSI', 'https://www.data.gouv.fr/datasets/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales'],
+  ['Brit utazási tanács', 'https://www.gov.uk/foreign-travel-advice/france'],
+  ['Jegyárak 2027, Service-Public', 'https://www.service-public.gouv.fr/particuliers/actualites/A18679?lang=fr'],
+  ['RER B munkálatok', 'https://maligneb.fr/travaux/'],
+  ['CDG terminálok új számai', 'https://pro.visitparisregion.com/en/travel-trade-leisure-business-promotions/travel-trade-news/paris-cdg-terminals-to-be-renamed-in-march-2027'],
+  ['14-es metró Orlyba', 'https://www.iledefrance.fr/toutes-les-actualites/la-ligne-14-prolongee-met-laeroport-dorly-25-minutes-du-centre-de-paris'],
+  ['Napkelte, napnyugta', 'https://www.timeanddate.com/sun/france/paris?month=4&year=2027'],
+  ['Éghajlati átlagok, Météo-France', 'https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf'],
+  ['2027-es zárások', 'https://pro.visitparisregion.com/en/travel-trade-leisure-business-promotions/travel-trade-news/paris-tourist-site-closures-to-anticipate-in-2027'],
+];
+const CAVEATS = [
+  'A könyvfesztivál 2027-es nyitvatartása és jegyára még nem jelent meg.',
+  'A Blondie, a La Belle Hortense, a Berthillon, az Orsay és az Orangerie nyitvatartását indulás előtt ellenőrizd.',
+  'Az Orangerie és a Hugo-ház jegyára változhat.',
+  'A helyi költés becslés: 480 € étkezés és ital, a belépők, a metró és egy reptéri taxi, 365,58 Ft-os euróval.',
+];
+</script>
+<script>const MEALS_AND_DRINKS_EUR = 480;
+const LOCAL_TRANSPORT_EUR = 2 * 14.9 + 8 * 2.6;
+const CHECKLIST_KEY = 'paris-weekend-checklist';
+const NEW_TAB = 'target="_blank" rel="noopener"';
+const DAY_NAMES = ['Péntek', 'Szombat', 'Vasárnap'];
+const FRIDAY = 0;
+const SUNDAY = 2;
+const AFTERNOON_FLIGHT = 1;
+const EVENING_RETURN = 2;
+
+const state = { variant: 0, flight: 0, hotel: 0, day: 0 };
+const byId = (id) => document.getElementById(id);
+const forint = (n) => Math.round(n).toLocaleString('hu-HU') + ' Ft';
+const minutes = (time) => { const [h, m] = time.split(':').map(Number); return h * 60 + m; };
+const mapLink = (query) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+const anchor = ([label, url]) => `<a ${NEW_TAB} href="${url}">${label}</a>`;
+const localCost = (variant, hotel) => (variant.ticketsEur + MEALS_AND_DRINKS_EUR + LOCAL_TRANSPORT_EUR + hotel.taxiEur) * EUR_HUF;
+
+function readHash() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  for (const key of ['variant', 'flight', 'hotel']) if ((key === 'hotel' ? /^[0-5]$/ : /^[012]$/).test(params.get(key) ?? '')) state[key] = Number(params.get(key));
+}
+
+function writeHash() {
+  const { variant, flight, hotel } = state;
+  try { history.replaceState(null, '', `#variant=${variant}&flight=${flight}&hotel=${hotel}`); } catch {}
+}
+
+function isMissed(stop, flight) {
+  const at = minutes(stop.time);
+  return (state.day === FRIDAY && at < minutes(flight.from) - 15) || (state.day === SUNDAY && at >= minutes(flight.until));
+}
+
+const decimal = (n) => n.toFixed(1).replace('.', ',');
+
+function googleRating({ stars, google }) {
+  if (google) return { average: google[0], count: google[1] };
+  const count = stars.reduce((sum, n) => sum + n, 0);
+  return { average: stars.reduce((sum, n, i) => sum + n * (5 - i), 0) / count, count, fivePercent: Math.round((stars[0] / count) * 100) };
+}
+
+function ratingLine(place) {
+  if (!place.stars && !place.google) return '';
+  const { average, count, fivePercent } = googleRating(place);
+  return `<p class="rate"><b>★ ${decimal(average)}</b> Google, ${count.toLocaleString('hu-HU')} értékelés${fivePercent ? `, ${fivePercent}% ötcsillagos` : ''}</p>`;
+}
+
+function ticketLine(key) {
+  if (!key) return '';
+  const ticket = TICKETS[key];
+  return `<p class="tix"><b>Belépő: ${ticket.price}</b> <span class="need ${ticket.need}">${NEED[ticket.need]}</span> ${anchor([ticket.need === 'free' ? 'Részletek' : 'Jegyvásárlás', ticket.url])}</p>`;
+}
+
+const pickButton = (kind, i) => `<button class="btn" data-${kind}="${i}" aria-pressed="${state[kind] === i}">${state[kind] === i ? 'Kiválasztva' : 'Ezt választom'}</button>`;
+
+const refundNote = (hotel) => (hotel.cancel ? `Ingyen lemondható ${hotel.cancel}` : 'Nem visszatérítendő');
+
+function renderVariants(flight) {
+  byId('vars').innerHTML = VARIANTS.map((v, i) => `<button class="var" data-variant="${i}" aria-pressed="${i === state.variant}"><img src="${PHOTOS[v.photo][0]}" alt=""><div><span class="t">${v.name}</span><span class="s">${v.area}. ${v.blurb}</span><span class="p">${forint(flight.price + v.hotels[0].price)}</span></div></button>`).join('');
+  const current = VARIANTS[state.variant];
+  byId('pros').innerHTML = `<p>${current.pro}</p><p>${current.con}</p>`;
+}
+
+function renderFlights() {
+  byId('flights').innerHTML = FLIGHTS.map((f, i) => `<div class="opt ${i === state.flight ? 'on' : ''}"><div class="in"><h3>${f.name}</h3><p><b>Oda</b> ${f.out}<br><b>Vissza</b> ${f.back}</p><small>${f.note}</small><span class="price">${forint(f.price)}</span><div class="row">${pickButton('flight', i)}${f.links.map(anchor).join('')}</div></div></div>`).join('');
+}
+
+function renderHotels(variant) {
+  byId('hotels').innerHTML = variant.hotels.map((h, i) => `<div class="opt ${i === state.hotel ? 'on' : ''}"><img loading="lazy" src="${h.photo}" alt="${h.name}"><div class="in"><h3>${h.name}</h3><small>★★★★ ${h.address}, ${h.area}</small><p>${h.text}</p><small>${h.room}</small><p class="rate"><b>${h.score}</b> Booking, ${h.reviews.toLocaleString('hu-HU')} értékelés</p>${ratingLine(h)}<small><b>Jó tudni:</b> ${h.bad}.</small><span class="price">${forint(h.price)}</span><small>${refundNote(h)}</small><div class="row">${pickButton('hotel', i)}${anchor(['Booking', `https://www.booking.com/hotel/fr/${h.slug}${STAY_QUERY}`])}${anchor(['Térkép', mapLink(`${h.name}, ${h.address}, Paris`)])}</div></div></div>`).join('');
+}
+
+function renderTickets(variant) {
+  const used = [...new Set(variant.days.flat().map((s) => s.ticket).filter(Boolean))].map((key) => TICKETS[key]);
+  const order = Object.keys(NEED);
+  used.sort((a, b) => order.indexOf(a.need) - order.indexOf(b.need));
+  byId('tickets').innerHTML = used.map((t) => `<div class="ticket"><span class="need ${t.need}">${NEED[t.need]}</span><h3>${t.name}</h3><b class="tp">${t.price}</b><p>${t.note}</p>${anchor([t.need === 'free' ? 'Hivatalos oldal' : 'Jegyvásárlás a hivatalos oldalon', t.url])}</div>`).join('');
+  byId('tsum').textContent = `A kiválasztott útiterv belépői két főre ${variant.ticketsEur} €, nagyjából ${forint(variant.ticketsEur * EUR_HUF)}. A „Ráadás” programok és a Hugo-ház nincsenek benne.`;
+}
+
+function dayNote(variant) {
+  if (state.day === FRIDAY && state.flight === AFTERNOON_FLIGHT) return 'Ezzel a géppel este hét körül értek a szállodába, az áthúzott pontok kimaradnak.' + (variant.id === 'latin' ? '' : ' A Louvre-t tedd vasárnap reggel 9 órára.');
+  if (state.day !== SUNDAY) return '';
+  return state.flight === EVENING_RETURN ? 'Kb. 17 órakor indulj a reptérre. A gép 20:50-kor megy.' : '14:15-kor taxi a szállodától a CDG-re, a gép 17:40-kor indul.';
+}
+
+function renderStop(stop, i, flight) {
+  const [src, page] = PHOTOS[stop.photo];
+  const caption = stop.nearby ? '<figcaption>környékkép</figcaption>' : '';
+  return `<article class="stop ${isMissed(stop, flight) ? 'miss' : ''}"><time>${stop.time}</time><figure><a ${NEW_TAB} href="${page}"><img loading="lazy" src="${src}" alt="${stop.title}"></a>${caption}</figure><div><h3>${i + 1}. ${stop.title}</h3>${ratingLine(stop)}<p>${stop.text}</p>${ticketLine(stop.ticket)}<div class="links">${anchor(['Google Maps', mapLink(stop.map)])}${stop.links.map(anchor).join('')}</div></div></article>`;
+}
+
+let map;
+let pins;
+function renderMap(stops, hotel) {
+  if (!window.L) { byId('map').innerHTML = '<p class="note">A térképhez internet kell. A Google Maps linkek a megállóknál vannak.</p>'; return; }
+  if (!map) {
+    map = L.map('map', { scrollWheelZoom: false });
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles © Esri', maxZoom: 19 }).addTo(map);
+    pins = L.layerGroup().addTo(map);
+  }
+  const pin = (at, label, title, cls) => L.marker(at, { icon: L.divIcon({ className: cls, html: String(label) }), title }).bindPopup(title).addTo(pins);
+  pins.clearLayers();
+  L.polyline(stops.map((s) => s.at), { color: '#1d4a3c', weight: 3, dashArray: '2 8', lineCap: 'round' }).addTo(pins);
+  stops.forEach((s, i) => pin(s.at, i + 1, s.title, 'pin'));
+  pin(hotel.at, '⌂', hotel.name, 'pin h');
+  map.invalidateSize({ animate: false });
+  map.fitBounds([...stops.map((s) => s.at), hotel.at], { padding: [36, 36], animate: false });
+}
+
+function renderProgramme(variant, flight, hotel) {
+  byId('ptitle').textContent = variant.name;
+  byId('days').innerHTML = DAY_NAMES.map((d, i) => `<button class="btn" data-day="${i}" aria-pressed="${i === state.day}">${d}, április ${ARRIVAL_DAY + i}.</button>`).join('');
+  const stops = variant.days[state.day].filter((s) => !(s.extra && isMissed(s, flight)));
+  byId('stops').innerHTML = stops.map((s, i) => renderStop(s, i, flight)).join('');
+  byId('fnote').textContent = dayNote(variant);
+  renderMap(stops, hotel);
+}
+
+function renderTotals(variant, flight, hotel) {
+  const total = flight.price + hotel.price;
+  byId('tf').textContent = forint(flight.price);
+  byId('th').textContent = forint(hotel.price);
+  byId('tl').textContent = forint(localCost(variant, hotel));
+  byId('ts').textContent = forint(total);
+  byId('tn').textContent = `Repülő és szállás két főre, fejenként ${forint(total / 2)}`;
+}
+
+function render() {
+  const variant = VARIANTS[state.variant];
+  const flight = FLIGHTS[state.flight];
+  state.hotel = Math.min(state.hotel, variant.hotels.length - 1);
+  const hotel = variant.hotels[state.hotel];
+  renderVariants(flight);
+  renderFlights();
+  renderHotels(variant);
+  renderTickets(variant);
+  renderProgramme(variant, flight, hotel);
+  renderTotals(variant, flight, hotel);
+  writeHash();
+}
+
+function renderBars() {
+  const max = Math.max(...Object.values(VIOLENT_THEFTS));
+  const tone = (d) => (STAY_DISTRICTS.includes(d) ? 'me' : AVOID_DISTRICTS.includes(d) ? 'hot' : '');
+  byId('bars').innerHTML = Object.entries(VIOLENT_THEFTS).sort((a, b) => a[1] - b[1]).map(([d, n]) => `<div class="bar ${tone(Number(d))}"><span>${d}. ker.</span><i style="width:${(n / max) * 100}%"></i><b>${n.toLocaleString('hu-HU')}</b></div>`).join('');
+}
+
+function renderChecklist() {
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '{}'); } catch {}
+  byId('chk').innerHTML = CHECKLIST.map((text, i) => `<li><label><input type="checkbox" data-item="${i}" ${done[i] ? 'checked' : ''}><span>${text}</span></label></li>`).join('');
+  byId('chk').addEventListener('change', (e) => {
+    done[e.target.dataset.item] = e.target.checked;
+    try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(done)); } catch {}
+  });
+}
+
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('button');
+  const kind = button && ['variant', 'flight', 'hotel', 'day'].find((k) => k in button.dataset);
+  if (!kind) return;
+  const value = button.dataset[kind];
+  state[kind] = Number(value);
+  if (kind === 'variant') state.hotel = 0;
+  render();
+  document.querySelector(`[data-${kind}="${value}"]`).focus({ preventScroll: true });
+});
+
+readHash();
+byId('heroimg').src = PHOTOS.hero[0];
+renderBars();
+renderChecklist();
+byId('src').innerHTML = SOURCES.map((s) => `<li>${anchor(s)}</li>`).join('') + CAVEATS.map((c) => `<li>${c}</li>`).join('');
+render();
+</script>
+</body>
+</html>
