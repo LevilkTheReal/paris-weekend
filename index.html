@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="hu">
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Három nap Párizsban</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -274,20 +273,20 @@ const TICKETS = {
 };
 
 const HOTELS = {
-  inattendu: { name: 'Hôtel l’Inattendu', slug: 'hotel-inattendu', photo: 'https://api.pulse-cdn.com/api/v1/resize/uploads/5707-inattendu/6c826e17-8c97-4079-8f01-9361acfd8b61.jpg-crop-1024-768-80-webp', room: 'Classic szoba franciaággyal', text: 'Kis szálloda egy mellékutcában, a Luxembourg-kert és a Montparnasse között.', bad: 'apró szobák és zuhany, ingadozó melegvíz, minibár nincs', score: '9,1', reviews: 633, google: [4.9, 221], price: 243600, cancel: 'április 13. előtt', at: [48.84271, 2.33033], address: '11 bis rue Jules Chaplain', area: '6. kerület', taxiEur: 65 },
-  louison: { name: 'Hotel Louison', slug: 'avaitic', photo: 'https://cdn.prod.website-files.com/69fb16f23a1e3ab73ee91d79/6a4029ed1d1f9c2bf4416f64_TRADITION%2002_resized-p-1080.webp', room: 'Traditional szoba franciaággyal, 15 m²', text: 'Színes, modern szobák a Saint-Germain déli szélén, metró a közelben.', bad: 'kicsi szobák, néhol érezni a metró rezgését, egy vendég foltos párnát kapott', score: '9,0', reviews: 930, google: [4.6, 819], price: 232465, cancel: 'április 13. előtt', at: [48.84538, 2.32133], address: '105 rue de Vaugirard', area: '6. kerület', taxiEur: 65 },
-  select: { name: 'Select Hotel', slug: 'select-paris', photo: 'https://www.selecthotel.fr/_novaimg/4593918-1416812_0_420_3328_2264_1000_680.jpg', room: 'Standard szoba franciaággyal, a belső télikertre néz', text: 'A Sorbonne terén, szökőkút és kávéházak mellett.', bad: 'egy-egy panasz a takarításra', score: '9,2', reviews: 2914, stars: [452, 166, 33, 10, 14], price: 237610, cancel: 'április 14. előtt', at: [48.84847, 2.34256], address: '1 place de la Sorbonne', area: '5. kerület', taxiEur: 65 },
-  autre: { name: 'Une Autre Chambre', slug: 'une-autre-chambre', photo: 'https://api.pulse-cdn.com/api/v1/images/img_SJW2yAvo3Dd5/resize?w=1920&h=0&mode=resize&q=80&f=webp', room: 'Superior szoba franciaággyal, 15 m², udvarra néz', text: 'Nagyon kényelmes ágyak, kedves személyzet.', bad: 'kicsi szobák, a minibárt felszámolják', score: '9,3', reviews: 354, stars: [147, 10, 0, 0, 0], price: 231100, cancel: 'április 14. előtt', at: [48.86509, 2.3566], address: '3 rue Bailly', area: '3. kerület', taxiEur: 56 },
-  favart: { name: 'Hôtel Maison Favart', slug: 'favart', photo: 'https://cdn.prod.website-files.com/67c8152143e7796b1ae3e3aa/67c8152143e7796b1ae3e736_lamaisonfavart-hotel-paris-chambre-header-p-1080.jpg', room: 'Classic szoba nagy franciaággyal, 15 m²', text: 'Színházi hangulatú szobák az Opéra-Comique mellett.', bad: 'érkezéskor letétet kérhetnek, néhány vendég szerint drága ahhoz, amit ad', score: '9,2', reviews: 521, google: [4.7, 576], price: 241740, cancel: null, at: [48.87078, 2.33733], address: '5 rue de Marivaux', area: '2. kerület', taxiEur: 56 },
-  gramont: { name: 'Hôtel Gramont', slug: 'gramont-opera', photo: 'https://hapi.mmcreation.com/hapidam/41506ed8-3166-4265-9e54-7d595bd89ebe/Hotel_Gramont_Chambre_Classique_11.jpg?w=960&h=960&mode=ratio&coi=50%2C50', room: 'Classic szoba, egy vagy két ággyal', text: 'Kis szálloda az Opera közelében, dicsért reggelivel.', bad: 'nagyon kicsi szobák és fürdők', score: '9,0', reviews: 949, google: [4.5, 614], price: 240865, cancel: null, at: [48.87059, 2.33692], address: '22 rue de Gramont', area: '2. kerület', taxiEur: 56 },
+  pepper: { name: 'Pepper & Paper Apartments', slug: 'pepper-and-paper-apartments', photo: 'https://d1zw4m7rgw5d27.cloudfront.net/cache/img/pepper-and-paper-appartement-4-personnes-110690-1920-1080-auto.jpg', room: 'Lakosztály külön hálóval és nappalival, 50 m², kanapé, fotel, konyha', text: 'Apartmanhotel egy csendes utcában, a rue Mouffetard piaca és kávézói mellett.', bad: '300 € letétet kérnek, nappal behallatszik a szomszéd iskola', score: '9,3', reviews: 584, google: [4.8, 470], price: 290670, cancel: 'március 17. előtt', at: [48.83958, 2.34658], address: '34 rue de l’Arbalète', area: '5. kerület', taxiEur: 65 },
+  select: { name: 'Select Hotel', slug: 'select-paris', photo: 'https://www.selecthotel.fr/_novaimg/4655980-1416776_0_0_1969_1313_1200_800.jpg', room: 'Junior Suite, 28 m², ülősarokkal', text: 'A Sorbonne terén, szökőkút és kávéházak mellett.', bad: 'egy-egy panasz a takarításra, ebből a szobából egy maradt', score: '9,2', reviews: 2914, stars: [452, 166, 33, 10, 14], price: 370095, cancel: 'április 14. előtt', at: [48.84847, 2.34256], address: '1 place de la Sorbonne', area: '5. kerület', taxiEur: 65 },
+  eiffel: { name: 'Eiffel Yard', slug: 'eiffel-paris4', photo: 'https://api.pulse-cdn.com/api/v1/images/img__XLSUYqdRjf8/resize?w=1280&mode=resize&q=80&f=webp', room: 'Junior Suite, 30 m², kanapéval', text: 'Friss, modern szobák az Invalidusok és az Eiffel-torony között, nyugodt környéken.', bad: 'egy vendég ételszagot érzett a folyosón, egy másiknál kimaradt a takarítás', score: '9,0', reviews: 361, google: [4.8, 43], price: 336570, cancel: 'április 14. előtt', at: [48.85432, 2.30653], address: '28 avenue de Tourville', area: '7. kerület', taxiEur: 65 },
+  nuage: { name: 'Nuage', slug: 'elysees-mermoz', photo: 'https://hapi.mmcreation.com/hapidam/22c4e4cb-59d3-422e-9376-61b42a9781be/nuage-chambres-suites-011.jpg?w=960&h=960&mode=ratio&coi=50%2C50', room: 'Suite külön hálóval és nappalival, 33 m², kanapéval', text: 'Letisztult, világos szálloda könyvtárszobával, a Champs-Élysées közelében.', bad: 'többen a szoba hőmérsékletére panaszkodtak, az utcai szobák zajosak', score: '9,1', reviews: 318, google: [4.6, 214], price: 309225, cancel: null, at: [48.87152, 2.31215], address: '30 rue Jean Mermoz', area: '8. kerület', taxiEur: 56 },
+  sopi: { name: 'Villa SoPi', slug: 'villa-sopi-by-patrick-hayat', photo: 'https://hapi.mmcreation.com/hapidam/d6b59f7a-6cc1-4d8e-aee7-869da00f4d0c/villa-sopi-photos-avril-2025-047.jpg?w=960&h=960&mode=ratio&coi=50%2C50', room: 'Lakosztály külön hálóval és nappalival, 35 m², kanapé, teakonyha', text: '2025-ben nyílt apartmanhotel a Montmartre alatt, a rue des Martyrs boltjai közelében.', bad: 'egy vendéget a felső szomszéd zaja zavart, a Gare du Nord nagyjából 1 km', score: '9,6', reviews: 235, google: [5, 239], price: 327450, cancel: 'április 13. előtt', at: [48.87974, 2.34505], address: '29 rue Condorcet', area: '9. kerület', taxiEur: 56 },
+  urban: { name: 'Urban Hive Paris', slug: 'ampere', photo: 'https://image-tc.galaxy.tf/wijpeg-ein1hclcbnmpqwd0rv8dacko1/urban-hive-paris-junior-suite-l-audacieuse-2_standard.jpg', room: 'Junior Suite, 35 m², külön nappalirésszel és kanapéval', text: 'Elegáns szálloda belső kerttel, metróval 100 méterre.', bad: 'messzebb van a központtól, letétet kérnek, két vendég kisebbnek érezte a szobáját a hirdetettnél', score: '9,2', reviews: 337, google: [4.8, 66], price: 252910, cancel: 'április 15. előtt', at: [48.88475, 2.29965], address: '102 avenue de Villiers', area: '17. kerület', taxiEur: 56 },
 };
 
 const VARIANTS = [
   {
     id: 'germain', name: 'Írók és kávéházak', area: 'Saint-Germain-des-Prés, 6. és 7. kerület', photo: 'magots', blurb: 'Kávéházak, galériák, Rodin kertje. Este is nyugodt környék.', ticketsEur: 94,
     pro: '<b>Előnye:</b> nyugodt környék, szinte minden gyalog elérhető.',
-    con: '<b>Hátrány:</b> a híres kávéházak drágák és zsúfoltak. A szobák itt is kicsik.',
-    hotels: [HOTELS.inattendu, HOTELS.louison, HOTELS.select, HOTELS.favart, HOTELS.gramont, HOTELS.autre],
+    con: '<b>Hátrány:</b> a híres kávéházak drágák és zsúfoltak.',
+    hotels: [HOTELS.pepper, HOTELS.select, HOTELS.eiffel, HOTELS.nuage, HOTELS.sopi, HOTELS.urban],
     days: [
       [
         { time: '10:30', title: 'Csomag le, kávé: Blondie', text: 'Kis specialty kávézó a rue du Bacon, galériák és antikváriumok között. A csomagot kérésre bejelentkezés előtt is elteszik a szállodában.', photo: 'bac', nearby: true, stars: [476, 69, 7, 8, 14], at: [48.85845, 2.32841], map: 'Blondie Coffee Shop, 14 rue du Bac, Paris', links: [['Honlap', 'https://cafeblondie.com/']] },
@@ -317,7 +316,7 @@ const VARIANTS = [
     id: 'latin', name: 'Könyvek és könyvtárak', area: 'Quartier Latin, 5. kerület', photo: 'bsg', blurb: 'Sorbonne, Panthéon, Shakespeare and Company és a párizsi könyvfesztivál.', ticketsEur: 120,
     pro: '<b>Előnye:</b> pont ezen a hétvégén van a könyvfesztivál. Élénk diáknegyed, és 2025-ben itt volt a legkevesebb erőszakos lopás a városban.',
     con: '<b>Hátrány:</b> dombos, és a Saint-Michel környéke este turistás.',
-    hotels: [HOTELS.select, HOTELS.inattendu, HOTELS.louison, HOTELS.autre, HOTELS.gramont, HOTELS.favart],
+    hotels: [HOTELS.pepper, HOTELS.select, HOTELS.eiffel, HOTELS.nuage, HOTELS.sopi, HOTELS.urban],
     days: [
       [
         { time: '10:30', title: 'Kávé és reggeli: JOZI Brunch', text: 'A Panthéon mellett, foglalás nincs. Szombaton és vasárnap 9-től ide jöjjetek reggelizni is.', photo: 'jozi', stars: [2004, 259, 100, 56, 68], at: [48.84787, 2.34706], map: 'JOZI Brunch Panthéon, 3 rue Valette, Paris', links: [['Honlap', 'https://jozi-cafe.com/']] },
@@ -348,7 +347,7 @@ const VARIANTS = [
     id: 'marais', name: 'Paloták és szigetek', area: 'Marais és Île Saint-Louis, 3. és 4. kerület', photo: 'vosges', blurb: 'Reneszánsz udvarok, Victor Hugo háza, fagyi a szigeten.', ticketsEur: 69,
     pro: '<b>Előnye:</b> hangulatos utcák, amelyek vasárnap is élnek, amikor máshol sok bolt zárva van.',
     con: '<b>Hátrány:</b> a negyed északi széle közel van a République térhez, ahol gyakran tüntetnek.',
-    hotels: [HOTELS.autre, HOTELS.favart, HOTELS.gramont, HOTELS.select, HOTELS.inattendu, HOTELS.louison],
+    hotels: [HOTELS.pepper, HOTELS.select, HOTELS.sopi, HOTELS.nuage, HOTELS.eiffel, HOTELS.urban],
     days: [
       [
         { time: '10:30', title: 'Kávé és reggeli: Café Abel', text: 'Kis kávézó a Village Saint-Paul közelében. Szombaton és vasárnap 9-től reggelire is jó.', photo: 'abel', stars: [1061, 92, 29, 42, 47], at: [48.85393, 2.36354], map: "Café Abel, 2 rue de l'Hôtel Saint-Paul, Paris", links: [['Honlap', 'https://cafeabel.fr/']] },
@@ -377,7 +376,7 @@ const VARIANTS = [
 ];
 
 const VIOLENT_THEFTS = { 1: 309, 2: 145, 3: 149, 4: 134, 5: 84, 6: 122, 7: 124, 8: 253, 9: 350, 10: 812, 11: 424, 12: 522, 13: 408, 14: 222, 15: 335, 16: 332, 17: 314, 18: 1177, 19: 697, 20: 355 };
-const STAY_DISTRICTS = [2, 3, 5, 6];
+const STAY_DISTRICTS = [5, 7, 8, 9, 17];
 const AVOID_DISTRICTS = [10, 18];
 
 const CHECKLIST = [
